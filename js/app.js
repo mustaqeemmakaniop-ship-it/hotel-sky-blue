@@ -20,6 +20,34 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollInteractions();
 });
 
+// Safe Bootstrap Modal & Collapse helpers (work even if CDN fails/slow)
+function openModalById(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    bootstrap.Modal.getOrCreateInstance(el).show();
+  } else {
+    el.classList.add('show');
+    el.style.display = 'block';
+    el.removeAttribute('aria-hidden');
+    document.body.classList.add('modal-open');
+  }
+}
+
+function closeModalById(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    const inst = bootstrap.Modal.getInstance(el) || bootstrap.Modal.getOrCreateInstance(el);
+    inst.hide();
+  } else {
+    el.classList.remove('show');
+    el.style.display = 'none';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+}
+
 // Auto-close mobile navbar when a link is clicked
 function setupMobileNavAutoClose() {
   const navCollapse = document.getElementById('navbarNav');
@@ -28,8 +56,12 @@ function setupMobileNavAutoClose() {
   navItems.forEach(item => {
     item.addEventListener('click', () => {
       if (navCollapse.classList.contains('show')) {
-        const bsCollapse = bootstrap.Collapse.getInstance(navCollapse) || new bootstrap.Collapse(navCollapse);
-        bsCollapse.hide();
+        if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+          const bsCollapse = bootstrap.Collapse.getInstance(navCollapse) || new bootstrap.Collapse(navCollapse);
+          bsCollapse.hide();
+        } else {
+          navCollapse.classList.remove('show');
+        }
       }
     });
   });
@@ -138,8 +170,7 @@ function openBookingWithRoom(roomValue) {
     select.value = roomValue;
   }
   calculateBookingPrice();
-  const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
-  modal.show();
+  openModalById('bookingModal');
 }
 
 // Sync from Quick Bar on Hero
@@ -155,8 +186,7 @@ function syncQuickBarAndOpen() {
   if (qGuests) document.getElementById('modalGuests').value = qGuests;
 
   calculateBookingPrice();
-  const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
-  modal.show();
+  openModalById('bookingModal');
 }
 
 // Format dates to human-friendly format (e.g. 25 Oct 2026)
@@ -409,12 +439,7 @@ function openGalleryLightbox(cardEl) {
   if (idx === -1) return;
 
   renderLightboxCard(cards, idx);
-
-  const modalEl = document.getElementById('galleryLightboxModal');
-  if (modalEl) {
-    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-    modal.show();
-  }
+  openModalById('galleryLightboxModal');
 }
 
 function navigateGallery(step) {
@@ -427,12 +452,7 @@ function bookFromLightbox() {
   const bookBtn = document.getElementById('lightboxBookBtn');
   const roomVal = bookBtn?.getAttribute('data-room') || '2000';
 
-  const lightboxEl = document.getElementById('galleryLightboxModal');
-  if (lightboxEl) {
-    const modal = bootstrap.Modal.getInstance(lightboxEl);
-    if (modal) modal.hide();
-  }
-
+  closeModalById('galleryLightboxModal');
   openBookingWithRoom(roomVal);
 }
 
@@ -581,8 +601,7 @@ function openSingleImageLightbox(src, title, roomVal) {
   if (counterEl) counterEl.innerText = 'Photo';
   if (bookBtn) bookBtn.setAttribute('data-room', roomVal || '2000');
 
-  const modalEl = document.getElementById('galleryLightboxModal');
-  if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).show();
+  openModalById('galleryLightboxModal');
 }
 
 const FACILITY_DETAILS = {
