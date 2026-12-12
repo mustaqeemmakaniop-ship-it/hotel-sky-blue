@@ -15,7 +15,9 @@ let activeCurrency = 'INR';
 document.addEventListener('DOMContentLoaded', () => {
   setupDefaultDates();
   calculateBookingPrice();
+  updateQuickBarEstimate();
   setupMobileNavAutoClose();
+  setupScrollInteractions();
 });
 
 // Auto-close mobile navbar when a link is clicked
@@ -92,10 +94,25 @@ function calculateBookingPrice() {
   const roomPriceINR = parseFloat(selectedOption?.value || 2000);
   const roomName = selectedOption?.getAttribute('data-name') || 'Standard Double';
 
-  let nights = 1;
-  if (inVal && outVal) {
+  // Sync & sanitize modal check-out when check-in changes
+  const modalIn = document.getElementById('modalCheckin');
+  const modalOut = document.getElementById('modalCheckout');
+  if (inVal && outVal && modalOut) {
     const dIn = new Date(inVal);
-    const dOut = new Date(outVal);
+    const minOut = new Date(dIn);
+    minOut.setDate(minOut.getDate() + 1);
+    const minOutStr = minOut.toISOString().split('T')[0];
+    modalOut.min = minOutStr;
+    if (new Date(outVal) <= dIn) {
+      modalOut.value = minOutStr;
+    }
+  }
+
+  const finalOutVal = modalOut?.value || outVal;
+  let nights = 1;
+  if (inVal && finalOutVal) {
+    const dIn = new Date(inVal);
+    const dOut = new Date(finalOutVal);
     const diff = Math.ceil((dOut - dIn) / (1000 * 60 * 60 * 24));
     if (diff > 0) nights = diff;
   }
@@ -332,4 +349,325 @@ function handleSearchBooking(event) {
       </div>
     </div>
   `).join('');
+}
+
+// ==========================================================================
+// Interactive Photo Gallery (Category Filter + Lightbox Tour)
+// ==========================================================================
+let currentGalleryIndex = 0;
+
+function getVisibleGalleryCards() {
+  const items = Array.from(document.querySelectorAll('#galleryGrid .gallery-item'));
+  return items
+    .filter(item => item.style.display !== 'none')
+    .map(item => item.querySelector('.gallery-card'))
+    .filter(Boolean);
+}
+
+function filterGallery(category, btnEl) {
+  document.querySelectorAll('#gallery .gallery-filter-btn').forEach(btn => btn.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+
+  document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
+    const matches = category === 'all' || item.getAttribute('data-category') === category;
+    item.style.display = matches ? '' : 'none';
+  });
+}
+
+function renderLightboxCard(cards, index) {
+  if (!cards.length) return;
+  currentGalleryIndex = ((index % cards.length) + cards.length) % cards.length;
+  const card = cards[currentGalleryIndex];
+
+  const imgEl = document.getElementById('lightboxImage');
+  const titleEl = document.getElementById('lightboxTitle');
+  const counterEl = document.getElementById('lightboxCounter');
+  const bookBtn = document.getElementById('lightboxBookBtn');
+
+  const src = card.getAttribute('data-src') || '';
+  const title = card.getAttribute('data-title') || 'Hotel Photo';
+  const roomVal = card.getAttribute('data-room') || '';
+
+  if (imgEl) {
+    imgEl.src = src;
+    imgEl.alt = title;
+  }
+  if (titleEl) titleEl.innerText = title;
+  if (counterEl) counterEl.innerText = `${currentGalleryIndex + 1} / ${cards.length}`;
+
+  if (bookBtn) {
+    bookBtn.setAttribute('data-room', roomVal || '2000');
+    bookBtn.innerHTML = roomVal
+      ? '<i class="fa-brands fa-whatsapp me-1"></i> Book This Room'
+      : '<i class="fa-brands fa-whatsapp me-1"></i> Book Now';
+  }
+}
+
+function openGalleryLightbox(cardEl) {
+  const cards = getVisibleGalleryCards();
+  const idx = cards.indexOf(cardEl);
+  if (idx === -1) return;
+
+  renderLightboxCard(cards, idx);
+
+  const modalEl = document.getElementById('galleryLightboxModal');
+  if (modalEl) {
+    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    modal.show();
+  }
+}
+
+function navigateGallery(step) {
+  const cards = getVisibleGalleryCards();
+  if (!cards.length) return;
+  renderLightboxCard(cards, currentGalleryIndex + step);
+}
+
+function bookFromLightbox() {
+  const bookBtn = document.getElementById('lightboxBookBtn');
+  const roomVal = bookBtn?.getAttribute('data-room') || '2000';
+
+  const lightboxEl = document.getElementById('galleryLightboxModal');
+  if (lightboxEl) {
+    const modal = bootstrap.Modal.getInstance(lightboxEl);
+    if (modal) modal.hide();
+  }
+
+  openBookingWithRoom(roomVal);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Keyboard support for gallery cards (Enter / Space) & lightbox (Left / Right)
+  document.querySelectorAll('#galleryGrid .gallery-card, .facility-card').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    const lightboxEl = document.getElementById('galleryLightboxModal');
+    if (!lightboxEl || !lightboxEl.classList.contains('show')) return;
+    if (e.key === 'ArrowLeft') navigateGallery(-1);
+    if (e.key === 'ArrowRight') navigateGallery(1);
+  });
+
+  // Mobile touch swipe support inside Lightbox
+  const stage = document.querySelector('.lightbox-stage');
+  let touchStartX = 0;
+  if (stage) {
+    stage.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0]?.screenX || 0;
+    }, { passive: true });
+    stage.addEventListener('touchend', e => {
+      const diff = (e.changedTouches[0]?.screenX || 0) - touchStartX;
+      if (Math.abs(diff) > 45) {
+        navigateGallery(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+});
+
+// ==========================================================================
+// Website-Wide Interactive Controls (Quick Bar, About, Rooms, Facilities, Copy, Scroll)
+// ==========================================================================
+function updateQuickBarEstimate() {
+  const qInEl = document.getElementById('quickCheckin');
+  const qOutEl = document.getElementById('quickCheckout');
+  const qRoomEl = document.getElementById('quickRoom');
+  const badgeEl = document.getElementById('quickEstimateBadge');
+  if (!qInEl || !qOutEl || !qRoomEl || !badgeEl) return;
+
+  const dIn = new Date(qInEl.value);
+  if (!isNaN(dIn.getTime())) {
+    const minOut = new Date(dIn);
+    minOut.setDate(minOut.getDate() + 1);
+    const minStr = minOut.toISOString().split('T')[0];
+    qOutEl.min = minStr;
+    if (!qOutEl.value || new Date(qOutEl.value) <= dIn) {
+      qOutEl.value = minStr;
+    }
+  }
+
+  let nights = 1;
+  const dOut = new Date(qOutEl.value);
+  if (!isNaN(dIn.getTime()) && !isNaN(dOut.getTime())) {
+    const diff = Math.ceil((dOut - dIn) / (1000 * 60 * 60 * 24));
+    if (diff > 0) nights = diff;
+  }
+
+  const rate = parseFloat(qRoomEl.value || 2000);
+  const total = rate * nights;
+  badgeEl.innerText = `${nights} Night${nights > 1 ? 's' : ''} • ${formatPrice(total)}`;
+}
+
+function switchAboutTab(tabKey, btnEl) {
+  const map = {
+    overview: 'aboutTabOverview',
+    rules: 'aboutTabRules',
+    nearby: 'aboutTabNearby'
+  };
+  Object.values(map).forEach(id => document.getElementById(id)?.classList.add('d-none'));
+  document.getElementById(map[tabKey])?.classList.remove('d-none');
+
+  if (btnEl && btnEl.parentElement) {
+    btnEl.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+}
+
+let selectedStayNights = 1;
+
+function filterRooms(type, btnEl) {
+  if (btnEl && btnEl.parentElement) {
+    btnEl.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+
+  document.querySelectorAll('#roomsGrid .room-item').forEach(item => {
+    const matches = type === 'all' || item.getAttribute('data-room-type') === type;
+    item.style.display = matches ? '' : 'none';
+  });
+}
+
+function adjustStayNights(delta) {
+  selectedStayNights = Math.max(1, Math.min(30, selectedStayNights + delta));
+  const label = document.getElementById('roomStayNightsLabel');
+  if (label) {
+    label.innerText = `${selectedStayNights} Night${selectedStayNights > 1 ? 's' : ''}`;
+  }
+
+  document.querySelectorAll('.room-stay-total[data-unit-price]').forEach(el => {
+    const unit = parseFloat(el.getAttribute('data-unit-price') || 2000);
+    const total = unit * selectedStayNights;
+    el.innerText = `${selectedStayNights} Night${selectedStayNights > 1 ? 's' : ''} Stay: ${formatPrice(total)}`;
+  });
+}
+
+function openBookingWithStay(roomValue) {
+  const modalIn = document.getElementById('modalCheckin');
+  const modalOut = document.getElementById('modalCheckout');
+  if (modalIn && modalOut && modalIn.value) {
+    const dIn = new Date(modalIn.value);
+    if (!isNaN(dIn.getTime())) {
+      const dOut = new Date(dIn);
+      dOut.setDate(dOut.getDate() + selectedStayNights);
+      modalOut.value = dOut.toISOString().split('T')[0];
+    }
+  }
+  openBookingWithRoom(roomValue);
+}
+
+function openSingleImageLightbox(src, title, roomVal) {
+  const allBtn = document.querySelector('#gallery .gallery-filter-btn');
+  const matchingCard = Array.from(document.querySelectorAll('#galleryGrid .gallery-card'))
+    .find(c => c.getAttribute('data-src') === src);
+
+  if (matchingCard) {
+    filterGallery('all', allBtn);
+    openGalleryLightbox(matchingCard);
+    return;
+  }
+
+  const imgEl = document.getElementById('lightboxImage');
+  const titleEl = document.getElementById('lightboxTitle');
+  const counterEl = document.getElementById('lightboxCounter');
+  const bookBtn = document.getElementById('lightboxBookBtn');
+
+  if (imgEl) { imgEl.src = src; imgEl.alt = title; }
+  if (titleEl) titleEl.innerText = title;
+  if (counterEl) counterEl.innerText = 'Photo';
+  if (bookBtn) bookBtn.setAttribute('data-room', roomVal || '2000');
+
+  const modalEl = document.getElementById('galleryLightboxModal');
+  if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).show();
+}
+
+const FACILITY_DETAILS = {
+  terrace: {
+    icon: 'fa-solid fa-mountain-sun',
+    title: 'Open Terrace — Fresh Air & Evening Sit-Out',
+    desc: 'Enjoy peaceful mornings and breezy evenings on our 4th-floor open terrace overlooking Anand Mahal Road, Adajan — great for families and tea breaks.'
+  },
+  desk: {
+    icon: 'fa-solid fa-bell-concierge',
+    title: '24/7 Front Desk & Daily Housekeeping',
+    desc: 'Friendly reception staff available around the clock for late-night arrivals, early check-outs, travel tips, and daily room cleaning.'
+  },
+  ac: {
+    icon: 'fa-solid fa-snowflake',
+    title: 'Split AC Rooms, Smart TV & Free High-Speed Wi-Fi',
+    desc: 'Stay cool in Surat weather with individual AC controls, clean fresh linen, and complimentary high-speed Wi-Fi across all rooms.'
+  },
+  parking: {
+    icon: 'fa-solid fa-square-parking',
+    title: 'Free On-Site Private Parking & Lift Access',
+    desc: 'Convenient private parking space at Scarlet Mall for cars, SUVs, and two-wheelers along with easy elevator access to the 4th floor.'
+  }
+};
+
+function selectFacility(key, cardEl) {
+  const info = FACILITY_DETAILS[key];
+  if (!info) return;
+
+  document.querySelectorAll('.facility-card').forEach(c => c.classList.remove('active'));
+  if (cardEl) cardEl.classList.add('active');
+
+  const iconEl = document.getElementById('facilityDetailIcon');
+  const titleEl = document.getElementById('facilityDetailTitle');
+  const descEl = document.getElementById('facilityDetailDesc');
+
+  if (iconEl) iconEl.className = info.icon;
+  if (titleEl) titleEl.innerText = info.title;
+  if (descEl) descEl.innerText = info.desc;
+}
+
+function copyHotelText(text, btnEl) {
+  const onCopied = () => {
+    if (!btnEl) return;
+    const origHtml = btnEl.innerHTML;
+    btnEl.innerHTML = '<i class="fa-solid fa-check me-1"></i> Copied!';
+    setTimeout(() => { btnEl.innerHTML = origHtml; }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onCopied).catch(() => {});
+  } else {
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    try { document.execCommand('copy'); onCopied(); } catch (e) {}
+    document.body.removeChild(temp);
+  }
+}
+
+function setupScrollInteractions() {
+  const backBtn = document.getElementById('backToTopBtn');
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const navLinks = Array.from(document.querySelectorAll('#navbarNav .nav-link[href^="#"]'));
+
+  const onScroll = () => {
+    const y = window.scrollY || window.pageYOffset;
+    if (backBtn) {
+      backBtn.style.display = y > 350 ? 'flex' : 'none';
+    }
+
+    let currentId = 'home';
+    sections.forEach(sec => {
+      if (y + 130 >= sec.offsetTop) {
+        currentId = sec.id;
+      }
+    });
+
+    navLinks.forEach(link => {
+      const target = link.getAttribute('href')?.slice(1);
+      link.classList.toggle('active', target === currentId);
+    });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
