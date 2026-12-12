@@ -5,23 +5,23 @@ Faltu ka heavy custom code hata kar standard, reliable libraries (**Bootstrap 5.
 
 ---
 
-## 🎨 Exact Solid Colour Palette (Strictly Zero Gradients)
+## 🎨 Exact Solid Sky Blue Colour Palette (Strictly Zero Gradients)
 
-Budget-conscious travellers aur families ke liye clean, welcoming aur trustworthy theme:
-- **Primary Teal Green:** `#287F86` (Primary action buttons, brand icons, key links, focus rings)
-- **Main Warm White Background:** `#FAFCFD` (Body background, clean natural feel)
-- **Soft Sky Blue Accent:** `#DCEFF7` (Section alternating backgrounds, secondary action buttons, pills)
-- **Dark Slate Text:** `#263746` (Headings, body copy, high contrast readability)
+Budget-conscious travellers aur families ke liye clean, welcoming aur trustworthy Sky Blue theme:
+- **Primary Sky Blue:** `#0284C7` (Hover: `#0369A1` — Primary buttons, brand icons, key links, prices, focus rings)
+- **Main Ice-White Background:** `#F8FBFE` (Body background, clean natural feel)
+- **Soft Sky Blue Accent:** `#E0F2FE` (Section alternating backgrounds, secondary action buttons, pills)
+- **Dark Slate Text:** `#1E293B` (Headings, body copy, high contrast readability)
 - **Pure White Cards:** `#FFFFFF` (Room cards, modal surfaces, form containers)
-- **Deep Teal Footer:** `#20343B` (Footer background, hero base)
-- **Light Borders:** `#DDE4E8` (Card borders, input outlines, dividers)
+- **Deep Sky Blue Hero & Footer:** `#0C4A6E` (Hero & Footer solid base)
+- **Light Sky Borders:** `#D0E3F0` (Card borders, input outlines, dividers)
 
 ---
 
 ## 🛠️ Used Standard Libraries & Architecture
 
 1. **Bootstrap 5.3.3 (CSS & Bundle JS)**:
-   - **Responsive Navbar**: Pure white with teal brand badge and dark slate links.
+   - **Responsive Navbar**: Pure white with Sky Blue brand badge and dark slate links.
    - **Standard Modals**: Native `bootstrap.Modal` API for clean booking popups and digital vouchers.
    - **Solid Responsive Grid & Cards**: Clean `container`, `row`, `col-md-6`, `col-lg-3`, `card` layout.
    - **Solid Colours Only**: Linear & radial gradients completely prohibited.
@@ -38,7 +38,7 @@ Budget-conscious travellers aur families ke liye clean, welcoming aur trustworth
 
 1. **Standard Double (Without AC)** (₹1,200 / night): 1 Double Bed, Ceiling Fan, Attached Bathroom, Free Wi-Fi.
 2. **Standard Double** (₹2,000 / night): 1 Queen Bed, Air Conditioning (AC), Smart TV, Free Wi-Fi.
-3. **Deluxe Room** (₹3,200 / night): 1 King Bed, Air Conditioning (AC), City View, Sofa Seating & Wardrobe, Flat-screen TV.
+3. **Deluxe Room** (₹2,500 / night): 1 King Bed, Air Conditioning (AC), City View, Sofa Seating & Wardrobe, Flat-screen TV.
 
 > ⚠️ **Key Hotel Policy:** Unmarried couples are **strictly not allowed**. Original Government-issued photo ID is mandatory for all adult guests at check-in.
 
