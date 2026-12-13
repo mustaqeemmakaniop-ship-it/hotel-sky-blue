@@ -126,18 +126,28 @@ h1, h2, h3, h4, h5, h6,
   letter-spacing: -0.01em;
 }
 
+.navbar-brand span:first-child {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-brand:hover span:first-child {
+  transform: scale(1.08) rotate(-3deg);
+}
+
 .navbar-nav .nav-link {
   color: var(--dark-slate) !important;
-  font-size: 0.95rem;
-  padding-left: 0.75rem;
-  padding-right: 0.75rem;
-  transition: color 0.15s ease-in-out;
+  font-size: 0.92rem;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link:focus,
 .navbar-nav .nav-link.active {
   color: var(--primary-sky) !important;
+  border-bottom-color: var(--primary-sky);
 }
 
 /* Primary Buttons: Sky Blue with White Text */
@@ -147,7 +157,7 @@ h1, h2, h3, h4, h5, h6,
   color: #ffffff !important;
   font-weight: 600;
   box-shadow: none;
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .btn-primary:hover,
@@ -156,6 +166,35 @@ h1, h2, h3, h4, h5, h6,
   background-color: var(--primary-sky-hover) !important;
   border-color: var(--primary-sky-hover) !important;
   color: #ffffff !important;
+}
+
+.btn {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.97) translateY(0);
+}
+
+/* Pulse highlight for primary Hero CTA (Solid Sky Blue ring, zero gradient) */
+@keyframes skyPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(2, 132, 199, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0);
+  }
+}
+
+.hero-banner .btn-primary {
+  animation: skyPulse 2.6s ease-out infinite;
 }
 
 /* Secondary Buttons: Soft Sky Blue with Dark Slate Text */
@@ -258,11 +297,48 @@ h1, h2, h3, h4, h5, h6,
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
-/* Floating Booking Box */
+/* Hero Section Entrance Choreography */
+@keyframes heroRiseUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hero-banner .badge {
+  animation: heroRiseUp 0.55s cubic-bezier(0.16, 1, 0.36, 1) 0.05s both, floatGentle 3.8s ease-in-out 0.8s infinite;
+}
+
+.hero-banner h1 {
+  animation: heroRiseUp 0.65s cubic-bezier(0.16, 1, 0.36, 1) 0.14s both;
+}
+
+.hero-banner p.lead {
+  animation: heroRiseUp 0.65s cubic-bezier(0.16, 1, 0.36, 1) 0.24s both;
+}
+
+.hero-banner .d-flex {
+  animation: heroRiseUp 0.65s cubic-bezier(0.16, 1, 0.36, 1) 0.34s both;
+}
+
 .booking-floating-box {
   margin-top: -2.5rem;
   position: relative;
   z-index: 10;
+  animation: heroRiseUp 0.7s cubic-bezier(0.16, 1, 0.36, 1) 0.42s both;
 }
 
 /* Image Heights */
@@ -278,6 +354,7 @@ h1, h2, h3, h4, h5, h6,
   height: 200px;
   object-fit: cover;
   border-radius: 0;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.36, 1);
 }
 
 /* Interactive Gallery Cards */
@@ -287,14 +364,25 @@ h1, h2, h3, h4, h5, h6,
   border: 1px solid var(--light-border) !important;
   border-radius: 0.5rem;
   overflow: hidden;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.28s ease;
 }
 
 .gallery-card:hover,
 .gallery-card:focus-visible {
+  transform: translateY(-6px);
   border-color: var(--primary-sky) !important;
-  box-shadow: 0 0.25rem 0.75rem rgba(12, 74, 110, 0.12) !important;
+  box-shadow: 0 12px 26px rgba(12, 74, 110, 0.15) !important;
   outline: none;
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.07);
+}
+
+.gallery-card:hover .gallery-zoom-badge {
+  transform: scale(1.1);
+  background-color: var(--primary-sky);
+  color: #ffffff;
 }
 
 .gallery-thumb-wrap {
@@ -317,6 +405,7 @@ h1, h2, h3, h4, h5, h6,
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
 }
 
 .gallery-filter-btn {
@@ -355,6 +444,21 @@ h1, h2, h3, h4, h5, h6,
   object-fit: contain;
 }
 
+@keyframes lightboxPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-pop {
+  animation: lightboxPop 0.28s cubic-bezier(0.16, 1, 0.36, 1) forwards;
+}
+
 .about-img {
   width: 100%;
   height: 380px;
@@ -362,16 +466,23 @@ h1, h2, h3, h4, h5, h6,
   border-radius: 0.5rem;
   border: 1px solid var(--light-border);
   cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.about-img:hover {
+  transform: scale(1.025);
+  box-shadow: 0 12px 24px rgba(12, 74, 110, 0.14) !important;
 }
 
 /* Interactive Room & Facility Cards */
 .room-card {
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.28s ease;
 }
 
 .room-card:hover {
+  transform: translateY(-6px);
   border-color: var(--primary-sky) !important;
-  box-shadow: 0 0.25rem 0.75rem rgba(12, 74, 110, 0.12) !important;
+  box-shadow: 0 12px 26px rgba(12, 74, 110, 0.15) !important;
 }
 
 .room-img-wrap {
@@ -380,20 +491,104 @@ h1, h2, h3, h4, h5, h6,
   overflow: hidden;
 }
 
+.room-img-wrap .card-img-room {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.36, 1);
+}
+
+.room-card:hover .room-img-wrap .card-img-room {
+  transform: scale(1.06);
+}
+
+.room-card:hover .gallery-zoom-badge {
+  transform: scale(1.1);
+  background-color: var(--primary-sky);
+  color: #ffffff;
+}
+
 .facility-card {
   cursor: pointer;
-  transition: border-color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.26s ease;
+}
+
+.facility-card i {
+  display: inline-block;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.36, 1);
 }
 
 .facility-card:hover,
 .facility-card:focus-visible {
+  transform: translateY(-5px);
   border-color: var(--primary-sky) !important;
+  box-shadow: 0 10px 22px rgba(12, 74, 110, 0.12) !important;
   outline: none;
+}
+
+.facility-card:hover i,
+.facility-card.active i {
+  transform: scale(1.15) rotate(-4deg);
 }
 
 .facility-card.active {
   background-color: var(--soft-sky-blue) !important;
   border-color: var(--primary-sky) !important;
+}
+
+/* Rich Scroll-Reveal & Filter Animations */
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fade-in-soft {
+  animation: fadeInSoft 0.32s cubic-bezier(0.16, 1, 0.36, 1) forwards;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.36, 1), transform 0.6s cubic-bezier(0.16, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.reveal-left {
+  transform: translateX(-26px);
+}
+
+.reveal-item.reveal-right {
+  transform: translateX(26px);
+}
+
+.reveal-item.reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item,
+  .fade-in-soft,
+  .lightbox-pop,
+  .room-card,
+  .gallery-card,
+  .facility-card,
+  .about-img,
+  .gallery-img,
+  .hero-banner .badge,
+  .hero-banner h1,
+  .hero-banner p.lead,
+  .hero-banner .d-flex,
+  .hero-banner .btn-primary,
+  .booking-floating-box {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* FAQ Accordion Theme (Solid Colours Only) */
@@ -662,14 +857,14 @@ footer a.text-secondary:hover {
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-2 gap-lg-3 pt-2 pt-lg-0">
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#home">Home</a></li>
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#rooms">Rooms</a></li>
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#facilities">Facilities</a></li>
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#gallery">Gallery</a></li>
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#contact">Contact</a></li>
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#faq">FAQ</a></li>
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2 gap-lg-2 gap-xl-3 pt-2 pt-lg-0">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#home"><i class="fa-solid fa-house me-1 text-primary"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#about"><i class="fa-solid fa-circle-info me-1 text-primary"></i>About</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#rooms"><i class="fa-solid fa-bed me-1 text-primary"></i>Rooms</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#facilities"><i class="fa-solid fa-bell-concierge me-1 text-primary"></i>Facilities</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#gallery"><i class="fa-solid fa-images me-1 text-primary"></i>Gallery</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#contact"><i class="fa-solid fa-location-dot me-1 text-primary"></i>Contact</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#faq"><i class="fa-solid fa-circle-question me-1 text-primary"></i>FAQ</a></li>
           <li class="nav-item ms-lg-1">
             <button type="button" class="btn btn-secondary btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#manageBookingModal">
               <i class="fa-solid fa-ticket me-1 text-primary"></i> My Booking
@@ -677,7 +872,7 @@ footer a.text-secondary:hover {
           </li>
           <li class="nav-item">
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" onclick="calculateBookingPrice()">
-              <i class="fa-brands fa-whatsapp me-1"></i> Book via WhatsApp
+              <i class="fa-brands fa-whatsapp me-1"></i> Book Now
             </button>
           </li>
         </ul>
@@ -690,7 +885,7 @@ footer a.text-secondary:hover {
        ========================================================================== -->
   <section id="home" class="hero-banner">
     <div class="container position-relative text-center" style="z-index: 2; max-width: 800px;">
-      <span class="badge bg-primary text-uppercase px-3 py-2 mb-3 fw-bold">Adajan, Surat • Gujarat</span>
+      <span class="badge bg-primary text-uppercase px-3 py-2 mb-3 fw-bold"><i class="fa-solid fa-location-dot me-1"></i> Adajan, Surat • Gujarat</span>
       <h1 class="display-4 fw-bold text-white mb-3">A Comfortable & Budget Stay at Hotel Sky Blue</h1>
       <p class="lead text-light mb-4">
         Located on Anand Mahal Road, Adajan, Surat. Clean AC & Non-AC rooms, 24-hour front desk, free Wi-Fi, terrace, and secure parking at honest rates.
@@ -702,12 +897,15 @@ footer a.text-secondary:hover {
         <a href="#rooms" class="btn btn-secondary btn-lg">
           <i class="fa-solid fa-bed me-1"></i> View Rooms
         </a>
+        <a href="tel:+919824121554" class="btn btn-secondary btn-lg">
+          <i class="fa-solid fa-phone me-1 text-primary"></i> Call Reception
+        </a>
       </div>
     </div>
   </section>
 
   <!-- ==========================================================================
-       Quick Booking Bar
+       Quick Booking Bar + Easy 3-Step Flow
        ========================================================================== -->
   <div class="container booking-floating-box">
     <div class="card border shadow-sm p-3 bg-white">
@@ -717,7 +915,7 @@ footer a.text-secondary:hover {
           <input type="date" id="quickCheckin" class="form-control form-control-sm" onchange="updateQuickBarEstimate()">
         </div>
         <div class="col-6 col-md-3">
-          <label class="form-label small fw-bold mb-1"><i class="fa-regular fa-calendar me-1 text-primary"></i> Check-Out</label>
+          <label class="form-label small fw-bold mb-1"><i class="fa-regular fa-calendar-check me-1 text-primary"></i> Check-Out</label>
           <input type="date" id="quickCheckout" class="form-control form-control-sm" onchange="updateQuickBarEstimate()">
         </div>
         <div class="col-6 col-md-2">
@@ -744,6 +942,15 @@ footer a.text-secondary:hover {
           </button>
         </div>
       </div>
+
+      <!-- Easy 3-Step Booking Strip -->
+      <div class="border-top mt-3 pt-2 d-flex flex-wrap justify-content-around align-items-center gap-2 small text-muted text-center">
+        <span><i class="fa-solid fa-1 text-primary me-1"></i> <i class="fa-regular fa-calendar-check text-primary me-1"></i> Pick Dates &amp; Room</span>
+        <i class="fa-solid fa-arrow-right text-primary d-none d-md-inline"></i>
+        <span><i class="fa-solid fa-2 text-primary me-1"></i> <i class="fa-brands fa-whatsapp text-primary me-1"></i> Send Instant WhatsApp Voucher</span>
+        <i class="fa-solid fa-arrow-right text-primary d-none d-md-inline"></i>
+        <span><i class="fa-solid fa-3 text-primary me-1"></i> <i class="fa-solid fa-wallet text-primary me-1"></i> Pay at Hotel (Cash / UPI)</span>
+      </div>
     </div>
   </div>
 
@@ -754,7 +961,7 @@ footer a.text-secondary:hover {
     <div class="container py-4">
       <div class="row align-items-center g-4">
         <div class="col-lg-6">
-          <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-2 py-1 mb-2">About Hotel Sky Blue</span>
+          <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-2 py-1 mb-2"><i class="fa-solid fa-hotel me-1"></i> About Hotel Sky Blue</span>
           <h2 class="fw-bold mb-3">Comfort &amp; Convenience in Adajan, Surat</h2>
 
           <!-- Interactive About Info Tabs -->
@@ -851,20 +1058,20 @@ footer a.text-secondary:hover {
   <section id="rooms" class="py-5 section-soft-sky border-top border-bottom">
     <div class="container py-4">
       <div class="text-center mb-4">
-        <span class="badge bg-primary text-uppercase px-3 py-1 mb-2 fw-bold">Our Rooms</span>
+        <span class="badge bg-primary text-uppercase px-3 py-1 mb-2 fw-bold"><i class="fa-solid fa-bed me-1"></i> Our Rooms</span>
         <h2 class="fw-bold">Simple, Clean &amp; Comfortable Rooms</h2>
         <p class="text-muted mb-3">Compare prices live by stay nights, filter rooms, or click any photo to inspect.</p>
 
         <!-- Interactive Room Filter + Stay Duration Calculator -->
         <div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3 mb-2">
           <div class="d-flex flex-wrap justify-content-center gap-2" role="group" aria-label="Filter rooms">
-            <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn active" onclick="filterRooms('all', this)">All Rooms (3)</button>
-            <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn" onclick="filterRooms('non-ac', this)">Budget Non-AC</button>
-            <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn" onclick="filterRooms('ac', this)">AC Rooms</button>
+            <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn active" onclick="filterRooms('all', this)"><i class="fa-solid fa-layer-group me-1"></i> All Rooms (3)</button>
+            <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn" onclick="filterRooms('non-ac', this)"><i class="fa-solid fa-fan me-1"></i> Budget Non-AC</button>
+            <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn" onclick="filterRooms('ac', this)"><i class="fa-solid fa-snowflake me-1"></i> AC Rooms</button>
           </div>
 
           <div class="bg-white border rounded px-3 py-1 d-inline-flex align-items-center gap-2 shadow-sm">
-            <span class="small fw-semibold text-muted">Calculate Stay:</span>
+            <span class="small fw-semibold text-muted"><i class="fa-regular fa-moon me-1 text-primary"></i>Calculate Stay:</span>
             <button type="button" class="btn btn-secondary btn-sm px-2 py-0 fw-bold" onclick="adjustStayNights(-1)" aria-label="Decrease nights">-</button>
             <span id="roomStayNightsLabel" class="small fw-bold text-primary px-1">1 Night</span>
             <button type="button" class="btn btn-secondary btn-sm px-2 py-0 fw-bold" onclick="adjustStayNights(1)" aria-label="Increase nights">+</button>
@@ -885,11 +1092,11 @@ footer a.text-secondary:hover {
               <div class="room-card-price text-primary fw-bold fs-4 mb-1" data-price="1200">₹1,200 <span class="fs-6 text-muted fw-normal">/ night</span></div>
               <div class="room-stay-total small fw-semibold text-muted mb-2" data-unit-price="1200">1 Night Stay: ₹1,200</div>
               <p class="card-text text-muted small">Budget-friendly non-AC room with 1 Double Bed, ceiling fan, and private bathroom.</p>
-              <ul class="list-unstyled small text-muted border-top pt-2 mb-3">
-                <li><i class="fa-solid fa-check text-primary me-2"></i> 1 Double Bed (Sleeps 2 Guests)</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Ceiling Fan (Non-AC)</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Private Bathroom &amp; Hot Shower</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Free High-Speed Wi-Fi</li>
+              <ul class="list-unstyled small text-muted border-top pt-2 mb-3 d-flex flex-column gap-1">
+                <li><i class="fa-solid fa-bed text-primary me-2"></i> 1 Double Bed (Sleeps 2 Guests)</li>
+                <li><i class="fa-solid fa-fan text-primary me-2"></i> Ceiling Fan (Non-AC)</li>
+                <li><i class="fa-solid fa-bath text-primary me-2"></i> Private Bathroom &amp; Hot Shower</li>
+                <li><i class="fa-solid fa-wifi text-primary me-2"></i> Free High-Speed Wi-Fi</li>
               </ul>
               <button class="btn btn-primary btn-sm mt-auto w-100 fw-semibold" onclick="openBookingWithStay('1200')">
                 <i class="fa-brands fa-whatsapp me-1"></i> Book on WhatsApp
@@ -910,11 +1117,11 @@ footer a.text-secondary:hover {
               <div class="room-card-price text-primary fw-bold fs-4 mb-1" data-price="2000">₹2,000 <span class="fs-6 text-muted fw-normal">/ night</span></div>
               <div class="room-stay-total small fw-semibold text-muted mb-2" data-unit-price="2000">1 Night Stay: ₹2,000</div>
               <p class="card-text text-muted small">Comfortable air-conditioned room with 1 Queen/Double Bed, smart TV, and workspace.</p>
-              <ul class="list-unstyled small text-muted border-top pt-2 mb-3">
-                <li><i class="fa-solid fa-check text-primary me-2"></i> 1 Queen Bed (Sleeps 2 Guests)</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Air Conditioning (AC)</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Flat-Screen Smart TV</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Free High-Speed Wi-Fi</li>
+              <ul class="list-unstyled small text-muted border-top pt-2 mb-3 d-flex flex-column gap-1">
+                <li><i class="fa-solid fa-bed text-primary me-2"></i> 1 Queen Bed (Sleeps 2 Guests)</li>
+                <li><i class="fa-solid fa-snowflake text-primary me-2"></i> Air Conditioning (AC)</li>
+                <li><i class="fa-solid fa-tv text-primary me-2"></i> Flat-Screen Smart TV</li>
+                <li><i class="fa-solid fa-wifi text-primary me-2"></i> Free High-Speed Wi-Fi</li>
               </ul>
               <button class="btn btn-primary btn-sm mt-auto w-100 fw-semibold" onclick="openBookingWithStay('2000')">
                 <i class="fa-brands fa-whatsapp me-1"></i> Book on WhatsApp
@@ -935,11 +1142,11 @@ footer a.text-secondary:hover {
               <div class="room-card-price text-primary fw-bold fs-4 mb-1" data-price="2500">₹2,500 <span class="fs-6 text-muted fw-normal">/ night</span></div>
               <div class="room-stay-total small fw-semibold text-muted mb-2" data-unit-price="2500">1 Night Stay: ₹2,500</div>
               <p class="card-text text-muted small">Spacious room featuring comfortable sofa seating, King bed, split AC, and wardrobe.</p>
-              <ul class="list-unstyled small text-muted border-top pt-2 mb-3">
-                <li><i class="fa-solid fa-check text-primary me-2"></i> 1 King Bed &amp; City View</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Air Conditioning (AC)</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Sofa Seating &amp; Wardrobe</li>
-                <li><i class="fa-solid fa-check text-primary me-2"></i> Flat-screen TV &amp; Free Wi-Fi</li>
+              <ul class="list-unstyled small text-muted border-top pt-2 mb-3 d-flex flex-column gap-1">
+                <li><i class="fa-solid fa-bed text-primary me-2"></i> 1 King Bed &amp; City View</li>
+                <li><i class="fa-solid fa-snowflake text-primary me-2"></i> Air Conditioning (AC)</li>
+                <li><i class="fa-solid fa-couch text-primary me-2"></i> Sofa Seating &amp; Wardrobe</li>
+                <li><i class="fa-solid fa-tv text-primary me-2"></i> Flat-screen TV &amp; Free Wi-Fi</li>
               </ul>
               <button class="btn btn-primary btn-sm mt-auto w-100 fw-semibold" onclick="openBookingWithStay('2500')">
                 <i class="fa-brands fa-whatsapp me-1"></i> Book on WhatsApp
@@ -967,7 +1174,7 @@ footer a.text-secondary:hover {
   <section id="facilities" class="py-5 section-warm-white">
     <div class="container py-4">
       <div class="text-center mb-5">
-        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-2 py-1 mb-2">Amenities</span>
+        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-2 py-1 mb-2"><i class="fa-solid fa-star me-1"></i> Amenities</span>
         <h2 class="fw-bold">Hotel Facilities &amp; Services</h2>
         <p class="text-muted">Click any facility below to view details for your stay.</p>
       </div>
@@ -1014,7 +1221,7 @@ footer a.text-secondary:hover {
             </div>
           </div>
           <button type="button" class="btn btn-primary btn-sm text-nowrap fw-semibold align-self-stretch align-self-sm-center" data-bs-toggle="modal" data-bs-target="#bookingModal" onclick="calculateBookingPrice()">
-            Book a Stay
+            <i class="fa-regular fa-calendar-check me-1"></i> Book a Stay
           </button>
         </div>
       </div>
@@ -1027,7 +1234,7 @@ footer a.text-secondary:hover {
   <section id="gallery" class="py-5 section-soft-sky border-top border-bottom">
     <div class="container py-4">
       <div class="text-center mb-4">
-        <span class="badge bg-primary text-uppercase px-3 py-1 mb-2 fw-bold">Photo Tour</span>
+        <span class="badge bg-primary text-uppercase px-3 py-1 mb-2 fw-bold"><i class="fa-solid fa-camera me-1"></i> Photo Tour</span>
         <h2 class="fw-bold">Interactive Photo Gallery</h2>
         <p class="text-muted mb-3">Click any photo to view full size, or filter by room type.</p>
 
@@ -1037,13 +1244,13 @@ footer a.text-secondary:hover {
             <i class="fa-solid fa-images me-1"></i> All Photos (9)
           </button>
           <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn" onclick="filterGallery('deluxe', this)">
-            Deluxe Room
+            <i class="fa-solid fa-crown me-1"></i> Deluxe Room
           </button>
           <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn" onclick="filterGallery('standard', this)">
-            Standard Rooms
+            <i class="fa-solid fa-bed me-1"></i> Standard Rooms
           </button>
           <button type="button" class="btn btn-sm px-3 py-2 gallery-filter-btn" onclick="filterGallery('facilities', this)">
-            More Room Views
+            <i class="fa-solid fa-door-open me-1"></i> More Room Views
           </button>
         </div>
       </div>
@@ -1175,15 +1382,15 @@ footer a.text-secondary:hover {
   <section id="contact" class="py-5 section-warm-white border-top">
     <div class="container py-4">
       <div class="text-center mb-5">
-        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-2 py-1 mb-2">Location & Inquiry</span>
+        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-2 py-1 mb-2"><i class="fa-solid fa-headset me-1"></i> Location &amp; Inquiry</span>
         <h2 class="fw-bold">Contact Hotel Sky Blue</h2>
-        <p class="text-muted">Feel free to message or visit us anytime.</p>
+        <p class="text-muted">Feel free to message, call, or follow Google Maps directions anytime.</p>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-6">
           <div class="card h-100 p-4 border shadow-sm">
-            <h5 class="fw-bold mb-4">Hotel Contact & Location Details</h5>
+            <h5 class="fw-bold mb-4"><i class="fa-solid fa-address-book text-primary me-2"></i>Hotel Contact &amp; Location Details</h5>
             <div class="mb-3 d-flex align-items-start gap-3">
               <span class="p-2 bg-primary-subtle rounded"><i class="fa-solid fa-location-dot text-primary"></i></span>
               <div>
@@ -1207,8 +1414,8 @@ footer a.text-secondary:hover {
                 <p class="text-muted small mb-1">• 13 km (8.1 miles) from Surat International Airport (STV)</p>
                 <p class="text-muted small mb-2">• ~6.5 km from Surat Railway Station</p>
                 <div class="d-flex flex-wrap gap-1">
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Surat+Railway+Station&destination=Hotel+Sky+Blue+Scarlet+Mall+Adajan+Surat" target="_blank" rel="noopener" class="badge bg-primary-subtle text-primary text-decoration-none border px-2 py-1">From Station</a>
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Surat+International+Airport&destination=Hotel+Sky+Blue+Scarlet+Mall+Adajan+Surat" target="_blank" rel="noopener" class="badge bg-primary-subtle text-primary text-decoration-none border px-2 py-1">From Airport</a>
+                  <a href="https://www.google.com/maps/dir/?api=1&origin=Surat+Railway+Station&destination=Hotel+Sky+Blue+Scarlet+Mall+Adajan+Surat" target="_blank" rel="noopener" class="badge bg-primary-subtle text-primary text-decoration-none border px-2 py-1"><i class="fa-solid fa-train me-1"></i>From Station</a>
+                  <a href="https://www.google.com/maps/dir/?api=1&origin=Surat+International+Airport&destination=Hotel+Sky+Blue+Scarlet+Mall+Adajan+Surat" target="_blank" rel="noopener" class="badge bg-primary-subtle text-primary text-decoration-none border px-2 py-1"><i class="fa-solid fa-plane me-1"></i>From Airport</a>
                 </div>
               </div>
             </div>
@@ -1265,7 +1472,7 @@ footer a.text-secondary:hover {
         <div class="col-lg-6">
           <div class="card h-100 p-4 border shadow-sm d-flex flex-column justify-content-between">
             <div>
-              <h5 class="fw-bold mb-2">Connect With Us Directly</h5>
+              <h5 class="fw-bold mb-2"><i class="fa-solid fa-comments text-primary me-2"></i>Connect With Us Directly</h5>
               <p class="text-muted small mb-4">
                 Have questions or need an instant room booking? Reach out to us directly through Call, WhatsApp, or Instagram.
               </p>
@@ -1334,7 +1541,7 @@ footer a.text-secondary:hover {
   <section id="faq" class="py-5 section-soft-sky border-top">
     <div class="container py-3" style="max-width: 850px;">
       <div class="text-center mb-4">
-        <span class="badge bg-primary text-uppercase px-3 py-1 mb-2 fw-bold">Guest Help</span>
+        <span class="badge bg-primary text-uppercase px-3 py-1 mb-2 fw-bold"><i class="fa-solid fa-circle-question me-1"></i> Guest Help</span>
         <h2 class="fw-bold">Frequently Asked Questions</h2>
         <p class="text-muted mb-0">Tap any question to view our check-in rules, pricing, and policies.</p>
       </div>
@@ -1343,7 +1550,7 @@ footer a.text-secondary:hover {
         <div class="accordion-item">
           <h2 class="accordion-header">
             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
-              Are unmarried couples allowed at Hotel Sky Blue?
+              <i class="fa-solid fa-ban text-danger me-2"></i> Are unmarried couples allowed at Hotel Sky Blue?
             </button>
           </h2>
           <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#hotelFaqAccordion">
@@ -1356,7 +1563,7 @@ footer a.text-secondary:hover {
         <div class="accordion-item">
           <h2 class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
-              Do I have to pay online in advance?
+              <i class="fa-solid fa-wallet text-primary me-2"></i> Do I have to pay online in advance?
             </button>
           </h2>
           <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#hotelFaqAccordion">
@@ -1369,7 +1576,7 @@ footer a.text-secondary:hover {
         <div class="accordion-item">
           <h2 class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
-              What are the check-in and check-out timings?
+              <i class="fa-solid fa-clock text-primary me-2"></i> What are the check-in and check-out timings?
             </button>
           </h2>
           <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#hotelFaqAccordion">
@@ -1382,7 +1589,7 @@ footer a.text-secondary:hover {
         <div class="accordion-item">
           <h2 class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
-              Is parking, lift, and Wi-Fi available?
+              <i class="fa-solid fa-square-parking text-primary me-2"></i> Is parking, lift, and Wi-Fi available?
             </button>
           </h2>
           <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#hotelFaqAccordion">
@@ -1410,19 +1617,19 @@ footer a.text-secondary:hover {
         <div class="col-md-3">
           <h6 class="fw-bold text-white mb-2">Quick Links</h6>
           <ul class="list-unstyled mb-0">
-            <li><a href="#home" class="text-secondary text-decoration-none">Home</a></li>
-            <li><a href="#about" class="text-secondary text-decoration-none">About</a></li>
-            <li><a href="#rooms" class="text-secondary text-decoration-none">Rooms</a></li>
-            <li><a href="#facilities" class="text-secondary text-decoration-none">Facilities</a></li>
+            <li><a href="#home" class="text-secondary text-decoration-none"><i class="fa-solid fa-angle-right me-1" style="color: #38BDF8;"></i> Home</a></li>
+            <li><a href="#about" class="text-secondary text-decoration-none"><i class="fa-solid fa-angle-right me-1" style="color: #38BDF8;"></i> About</a></li>
+            <li><a href="#rooms" class="text-secondary text-decoration-none"><i class="fa-solid fa-angle-right me-1" style="color: #38BDF8;"></i> Rooms</a></li>
+            <li><a href="#facilities" class="text-secondary text-decoration-none"><i class="fa-solid fa-angle-right me-1" style="color: #38BDF8;"></i> Facilities</a></li>
           </ul>
         </div>
         <div class="col-md-3">
-          <h6 class="fw-bold text-white mb-2">Assistance & Booking</h6>
+          <h6 class="fw-bold text-white mb-2">Assistance &amp; Booking</h6>
           <ul class="list-unstyled mb-0">
             <li><a href="tel:+919824121554" class="text-secondary text-decoration-none"><i class="fa-solid fa-phone me-1" style="color: #38BDF8;"></i> Call: +91 98241 21554</a></li>
             <li><a href="https://wa.me/919824121554" target="_blank" rel="noopener" class="text-secondary text-decoration-none"><i class="fa-brands fa-whatsapp me-1" style="color: #38BDF8;"></i> WhatsApp: +91 98241 21554</a></li>
             <li><a href="https://www.instagram.com/hotel.sky.blue/" target="_blank" rel="noopener" class="text-secondary text-decoration-none"><i class="fa-brands fa-instagram me-1" style="color: #38BDF8;"></i> @hotel.sky.blue</a></li>
-            <li><button type="button" class="btn btn-link text-secondary text-decoration-none p-0 border-0" data-bs-toggle="modal" data-bs-target="#manageBookingModal">Find Booking Status</button></li>
+            <li><button type="button" class="btn btn-link text-secondary text-decoration-none p-0 border-0" data-bs-toggle="modal" data-bs-target="#manageBookingModal"><i class="fa-solid fa-ticket me-1" style="color: #38BDF8;"></i> Find Booking Status</button></li>
             <li><a href="https://www.google.com/maps/search/?api=1&query=Hotel+Sky+Blue+Scarlet+Mall+Anand+Mahal+Road+Adajan+Surat" target="_blank" rel="noopener" class="text-secondary text-decoration-none"><i class="fa-solid fa-location-dot me-1" style="color: #38BDF8;"></i> Adajan, Surat (View Map)</a></li>
           </ul>
         </div>
@@ -1448,19 +1655,27 @@ footer a.text-secondary:hover {
           <!-- Form Pane -->
           <div id="bookingFormPane">
             <form onsubmit="handleBookingSubmit(event)">
-              <div class="row g-2 mb-3">
+              <div class="row g-2 mb-2">
                 <div class="col-6">
-                  <label class="form-label small fw-bold mb-1">Check-In *</label>
+                  <label class="form-label small fw-bold mb-1"><i class="fa-regular fa-calendar me-1 text-primary"></i> Check-In *</label>
                   <input type="date" id="modalCheckin" class="form-control form-control-sm" required onchange="calculateBookingPrice()">
                 </div>
                 <div class="col-6">
-                  <label class="form-label small fw-bold mb-1">Check-Out *</label>
+                  <label class="form-label small fw-bold mb-1"><i class="fa-regular fa-calendar-check me-1 text-primary"></i> Check-Out *</label>
                   <input type="date" id="modalCheckout" class="form-control form-control-sm" required onchange="calculateBookingPrice()">
                 </div>
               </div>
 
+              <!-- 1-Tap Quick Stay Duration Pills -->
+              <div class="d-flex align-items-center flex-wrap gap-1 mb-3">
+                <span class="small text-muted me-1"><i class="fa-regular fa-moon text-primary me-1"></i>Quick Stay:</span>
+                <button type="button" class="btn btn-secondary btn-sm py-0 px-2" style="font-size: 11px;" onclick="setModalNights(1)">1 Night</button>
+                <button type="button" class="btn btn-secondary btn-sm py-0 px-2" style="font-size: 11px;" onclick="setModalNights(2)">2 Nights</button>
+                <button type="button" class="btn btn-secondary btn-sm py-0 px-2" style="font-size: 11px;" onclick="setModalNights(3)">3 Nights</button>
+              </div>
+
               <div class="mb-3">
-                <label class="form-label small fw-bold mb-1">Select Room *</label>
+                <label class="form-label small fw-bold mb-1"><i class="fa-solid fa-bed me-1 text-primary"></i> Select Room *</label>
                 <select id="modalRoom" class="form-select form-select-sm" onchange="calculateBookingPrice()">
                   <option value="1200" data-name="Standard Double (Without AC)">Standard Double (Without AC) (₹1,200 / night)</option>
                   <option value="2000" data-name="Standard Double" selected>Standard Double (₹2,000 / night)</option>
@@ -1470,7 +1685,7 @@ footer a.text-secondary:hover {
 
               <div class="row g-2 mb-3">
                 <div class="col-6">
-                  <label class="form-label small fw-bold mb-1">Guests</label>
+                  <label class="form-label small fw-bold mb-1"><i class="fa-solid fa-users me-1 text-primary"></i> Guests</label>
                   <select id="modalGuests" class="form-select form-select-sm">
                     <option value="1">1 Person</option>
                     <option value="2" selected>2 Persons</option>
@@ -1479,13 +1694,13 @@ footer a.text-secondary:hover {
                   </select>
                 </div>
                 <div class="col-6">
-                  <label class="form-label small fw-bold mb-1">Your Name *</label>
+                  <label class="form-label small fw-bold mb-1"><i class="fa-solid fa-user me-1 text-primary"></i> Your Name *</label>
                   <input type="text" id="modalName" class="form-control form-control-sm" placeholder="e.g. Rahul Sharma" required>
                 </div>
               </div>
 
               <div class="mb-3">
-                <label class="form-label small fw-bold mb-1">Customer WhatsApp / Mobile No. *</label>
+                <label class="form-label small fw-bold mb-1"><i class="fa-brands fa-whatsapp me-1 text-primary"></i> Customer WhatsApp / Mobile No. *</label>
                 <div class="input-group input-group-sm">
                   <span class="input-group-text bg-light text-muted fw-bold">+91</span>
                   <input type="tel" id="modalPhone" class="form-control" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
@@ -1736,6 +1951,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateQuickBarEstimate();
   setupMobileNavAutoClose();
   setupScrollInteractions();
+  setupRevealAnimations();
 });
 
 // Safe Bootstrap Modal & Collapse helpers (work even if CDN fails/slow)
@@ -2119,6 +2335,11 @@ function filterGallery(category, btnEl) {
   document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
     const matches = category === 'all' || item.getAttribute('data-category') === category;
     item.style.display = matches ? '' : 'none';
+    if (matches) {
+      item.classList.remove('fade-in-soft');
+      void item.offsetWidth;
+      item.classList.add('fade-in-soft');
+    }
   });
 }
 
@@ -2137,8 +2358,11 @@ function renderLightboxCard(cards, index) {
   const roomVal = card.getAttribute('data-room') || '';
 
   if (imgEl) {
+    imgEl.classList.remove('lightbox-pop');
+    void imgEl.offsetWidth;
     imgEl.src = src;
     imgEl.alt = title;
+    imgEl.classList.add('lightbox-pop');
   }
   if (titleEl) titleEl.innerText = title;
   if (counterEl) counterEl.innerText = `${currentGalleryIndex + 1} / ${cards.length}`;
@@ -2247,13 +2471,40 @@ function switchAboutTab(tabKey, btnEl) {
     rules: 'aboutTabRules',
     nearby: 'aboutTabNearby'
   };
-  Object.values(map).forEach(id => document.getElementById(id)?.classList.add('d-none'));
-  document.getElementById(map[tabKey])?.classList.remove('d-none');
+  Object.values(map).forEach(id => {
+    const p = document.getElementById(id);
+    if (p) {
+      p.classList.add('d-none');
+      p.classList.remove('fade-in-soft');
+    }
+  });
+  const activePane = document.getElementById(map[tabKey]);
+  if (activePane) {
+    activePane.classList.remove('d-none');
+    activePane.classList.add('fade-in-soft');
+  }
 
   if (btnEl && btnEl.parentElement) {
     btnEl.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
     btnEl.classList.add('active');
   }
+}
+
+function setModalNights(nights) {
+  const modalIn = document.getElementById('modalCheckin');
+  const modalOut = document.getElementById('modalCheckout');
+  if (!modalIn || !modalOut) return;
+
+  let dIn = modalIn.value ? new Date(modalIn.value) : new Date();
+  if (isNaN(dIn.getTime())) dIn = new Date();
+  if (!modalIn.value) {
+    modalIn.value = dIn.toISOString().split('T')[0];
+  }
+
+  const dOut = new Date(dIn);
+  dOut.setDate(dOut.getDate() + nights);
+  modalOut.value = dOut.toISOString().split('T')[0];
+  calculateBookingPrice();
 }
 
 let selectedStayNights = 1;
@@ -2267,6 +2518,11 @@ function filterRooms(type, btnEl) {
   document.querySelectorAll('#roomsGrid .room-item').forEach(item => {
     const matches = type === 'all' || item.getAttribute('data-room-type') === type;
     item.style.display = matches ? '' : 'none';
+    if (matches) {
+      item.classList.remove('fade-in-soft');
+      void item.offsetWidth;
+      item.classList.add('fade-in-soft');
+    }
   });
 }
 
@@ -2359,6 +2615,13 @@ function selectFacility(key, cardEl) {
   if (iconEl) iconEl.className = info.icon;
   if (titleEl) titleEl.innerText = info.title;
   if (descEl) descEl.innerText = info.desc;
+
+  const panel = document.getElementById('facilityDetailPanel');
+  if (panel) {
+    panel.classList.remove('fade-in-soft');
+    void panel.offsetWidth;
+    panel.classList.add('fade-in-soft');
+  }
 }
 
 function copyHotelText(text, btnEl) {
@@ -2407,6 +2670,50 @@ function setupScrollInteractions() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+}
+
+function setupRevealAnimations() {
+  const aboutCols = Array.from(document.querySelectorAll('#about .row.align-items-center > .col-lg-6'));
+  aboutCols.forEach((col, i) => {
+    col.classList.add('reveal-item', i % 2 === 0 ? 'reveal-left' : 'reveal-right');
+  });
+
+  const staggeredGroups = [
+    document.querySelectorAll('#roomsGrid .room-card'),
+    document.querySelectorAll('#facilities .facility-card'),
+    document.querySelectorAll('#galleryGrid .gallery-card'),
+    document.querySelectorAll('#contact .card')
+  ];
+
+  staggeredGroups.forEach(group => {
+    Array.from(group).forEach((el, idx) => {
+      el.classList.add('reveal-item');
+      el.style.transitionDelay = `${(idx % 3) * 95}ms`;
+    });
+  });
+
+  const singleTargets = Array.from(document.querySelectorAll('section:not(#home) .text-center, #facilityDetailPanel, #faq .accordion'));
+  singleTargets.forEach(el => el.classList.add('reveal-item'));
+
+  const allTargets = Array.from(document.querySelectorAll('.reveal-item'));
+  if (!allTargets.length) return;
+
+  if (typeof IntersectionObserver === 'undefined') {
+    allTargets.forEach(el => el.classList.add('reveal-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-visible');
+        setTimeout(() => { entry.target.style.transitionDelay = ''; }, 700);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  allTargets.forEach(el => observer.observe(el));
 }
 
   </script>

@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateQuickBarEstimate();
   setupMobileNavAutoClose();
   setupScrollInteractions();
+  setupRevealAnimations();
 });
 
 // Safe Bootstrap Modal & Collapse helpers (work even if CDN fails/slow)
@@ -401,6 +402,11 @@ function filterGallery(category, btnEl) {
   document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
     const matches = category === 'all' || item.getAttribute('data-category') === category;
     item.style.display = matches ? '' : 'none';
+    if (matches) {
+      item.classList.remove('fade-in-soft');
+      void item.offsetWidth;
+      item.classList.add('fade-in-soft');
+    }
   });
 }
 
@@ -419,8 +425,11 @@ function renderLightboxCard(cards, index) {
   const roomVal = card.getAttribute('data-room') || '';
 
   if (imgEl) {
+    imgEl.classList.remove('lightbox-pop');
+    void imgEl.offsetWidth;
     imgEl.src = src;
     imgEl.alt = title;
+    imgEl.classList.add('lightbox-pop');
   }
   if (titleEl) titleEl.innerText = title;
   if (counterEl) counterEl.innerText = `${currentGalleryIndex + 1} / ${cards.length}`;
@@ -529,13 +538,40 @@ function switchAboutTab(tabKey, btnEl) {
     rules: 'aboutTabRules',
     nearby: 'aboutTabNearby'
   };
-  Object.values(map).forEach(id => document.getElementById(id)?.classList.add('d-none'));
-  document.getElementById(map[tabKey])?.classList.remove('d-none');
+  Object.values(map).forEach(id => {
+    const p = document.getElementById(id);
+    if (p) {
+      p.classList.add('d-none');
+      p.classList.remove('fade-in-soft');
+    }
+  });
+  const activePane = document.getElementById(map[tabKey]);
+  if (activePane) {
+    activePane.classList.remove('d-none');
+    activePane.classList.add('fade-in-soft');
+  }
 
   if (btnEl && btnEl.parentElement) {
     btnEl.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
     btnEl.classList.add('active');
   }
+}
+
+function setModalNights(nights) {
+  const modalIn = document.getElementById('modalCheckin');
+  const modalOut = document.getElementById('modalCheckout');
+  if (!modalIn || !modalOut) return;
+
+  let dIn = modalIn.value ? new Date(modalIn.value) : new Date();
+  if (isNaN(dIn.getTime())) dIn = new Date();
+  if (!modalIn.value) {
+    modalIn.value = dIn.toISOString().split('T')[0];
+  }
+
+  const dOut = new Date(dIn);
+  dOut.setDate(dOut.getDate() + nights);
+  modalOut.value = dOut.toISOString().split('T')[0];
+  calculateBookingPrice();
 }
 
 let selectedStayNights = 1;
@@ -549,6 +585,11 @@ function filterRooms(type, btnEl) {
   document.querySelectorAll('#roomsGrid .room-item').forEach(item => {
     const matches = type === 'all' || item.getAttribute('data-room-type') === type;
     item.style.display = matches ? '' : 'none';
+    if (matches) {
+      item.classList.remove('fade-in-soft');
+      void item.offsetWidth;
+      item.classList.add('fade-in-soft');
+    }
   });
 }
 
@@ -641,6 +682,13 @@ function selectFacility(key, cardEl) {
   if (iconEl) iconEl.className = info.icon;
   if (titleEl) titleEl.innerText = info.title;
   if (descEl) descEl.innerText = info.desc;
+
+  const panel = document.getElementById('facilityDetailPanel');
+  if (panel) {
+    panel.classList.remove('fade-in-soft');
+    void panel.offsetWidth;
+    panel.classList.add('fade-in-soft');
+  }
 }
 
 function copyHotelText(text, btnEl) {
@@ -689,4 +737,48 @@ function setupScrollInteractions() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+}
+
+function setupRevealAnimations() {
+  const aboutCols = Array.from(document.querySelectorAll('#about .row.align-items-center > .col-lg-6'));
+  aboutCols.forEach((col, i) => {
+    col.classList.add('reveal-item', i % 2 === 0 ? 'reveal-left' : 'reveal-right');
+  });
+
+  const staggeredGroups = [
+    document.querySelectorAll('#roomsGrid .room-card'),
+    document.querySelectorAll('#facilities .facility-card'),
+    document.querySelectorAll('#galleryGrid .gallery-card'),
+    document.querySelectorAll('#contact .card')
+  ];
+
+  staggeredGroups.forEach(group => {
+    Array.from(group).forEach((el, idx) => {
+      el.classList.add('reveal-item');
+      el.style.transitionDelay = `${(idx % 3) * 95}ms`;
+    });
+  });
+
+  const singleTargets = Array.from(document.querySelectorAll('section:not(#home) .text-center, #facilityDetailPanel, #faq .accordion'));
+  singleTargets.forEach(el => el.classList.add('reveal-item'));
+
+  const allTargets = Array.from(document.querySelectorAll('.reveal-item'));
+  if (!allTargets.length) return;
+
+  if (typeof IntersectionObserver === 'undefined') {
+    allTargets.forEach(el => el.classList.add('reveal-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-visible');
+        setTimeout(() => { entry.target.style.transitionDelay = ''; }, 700);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  allTargets.forEach(el => observer.observe(el));
 }
