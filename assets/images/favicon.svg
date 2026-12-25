@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hotel Sky Blue Icon">
+  <defs>
+    <clipPath id="tileClip">
+      <rect x="2" y="2" width="60" height="60" rx="14"/>
+    </clipPath>
+  </defs>
+  <!-- Deep Midnight Navy Rounded Tile -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#141534"/>
+  <!-- Top Specular Sheen (Clipped Cleanly Inside Tile) -->
+  <rect x="2" y="2" width="60" height="6" fill="#FFFFFF" fill-opacity="0.18" clip-path="url(#tileClip)"/>
+  <!-- Outer Silver Border -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#BBBBBB" stroke-width="3"/>
+  <!-- Hotel Crown / Signboard -->
+  <rect x="20" y="13" width="24" height="4.5" rx="2" fill="#BBBBBB"/>
+  <!-- Hotel Building Body -->
+  <rect x="16" y="19.5" width="32" height="29.5" rx="3" fill="#FFFFFF"/>
+  <!-- Hotel Windows -->
+  <rect x="21" y="23.5" width="7.5" height="6" rx="1.2" fill="#141534"/>
+  <rect x="35.5" y="23.5" width="7.5" height="6" rx="1.2" fill="#141534"/>
+  <rect x="21" y="32" width="7.5" height="6" rx="1.2" fill="#141534"/>
+  <rect x="35.5" y="32" width="7.5" height="6" rx="1.2" fill="#141534"/>
+  <!-- Hotel Entrance Door -->
+  <rect x="27" y="40.5" width="10" height="8.5" rx="1.5" fill="#141534"/>
+  <!-- Ground Base -->
+  <rect x="11" y="50.5" width="42" height="3.5" rx="1.75" fill="#BBBBBB"/>
+</svg>

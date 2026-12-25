@@ -76,20 +76,20 @@ h1, h2, h3, h4, h5, h6,
   background-color: #FFFFFF !important;
 }
 
-/* Synchronized Shine Sweep Across Navbar, Sections, Badges & Buttons (5.5s unison) */
+/* Synchronized Shine Sweep Across Navbar, Sections, Badges & Buttons (11s slow unison) */
 @keyframes bgShineDrift {
   0% {
     left: -55%;
     opacity: 0;
   }
-  10% {
+  12% {
     opacity: 0.95;
   }
-  48% {
+  65% {
     left: 135%;
     opacity: 0.95;
   }
-  55%, 100% {
+  72%, 100% {
     left: 135%;
     opacity: 0;
   }
@@ -133,7 +133,7 @@ footer::after {
   transform: skewX(-22deg);
   pointer-events: none;
   z-index: 0;
-  animation: bgShineDrift 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: bgShineDrift 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .section-warm-white > .container,
@@ -255,7 +255,7 @@ footer > .container {
   transform: skewX(-22deg);
   pointer-events: none;
   z-index: 0;
-  animation: bgShineDrift 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: bgShineDrift 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .navbar > .container {
@@ -370,7 +370,7 @@ footer > .container {
   background-color: rgba(255, 255, 255, 0.22);
   transform: skewX(-22deg);
   pointer-events: none;
-  transition: left 0.55s cubic-bezier(0.16, 1, 0.36, 1);
+  transition: left 0.9s cubic-bezier(0.16, 1, 0.36, 1);
 }
 
 .btn-primary:hover::after,
@@ -389,13 +389,13 @@ footer > .container {
 
 .hero-banner .btn-primary {
   border: 2px solid #BBBBBB !important;
-  animation: skyPulse 2.6s ease-out infinite;
+  animation: skyPulse 4.2s ease-out infinite;
 }
 
 .hero-banner .btn-primary::after,
 .hero-banner .badge.bg-primary::after,
 .section-soft-sky .badge.bg-primary::after {
-  animation: bgShineDrift 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: bgShineDrift 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .btn {
